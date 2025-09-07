@@ -1,0 +1,23 @@
+name: Update MCTS on Etud
+
+on:
+  push:
+    branches:
+      - main 
+
+jobs:
+  send_code:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v3
+
+    - name: Send mcts.rs to etud
+      run: |
+        CONTENT=$(cat src/mcts.rs)
+        curl -X POST https://etud.insa-toulouse.fr/~rebillar/endpoints/update_mcts.php \
+          -d "new_code=1" \
+          --data-urlencode "msg=$CONTENT" \
+          --data-urlencode "password=${{ secrets.MCTS_PASSWORD }}"
+
